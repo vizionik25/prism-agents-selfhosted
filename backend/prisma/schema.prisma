@@ -51,6 +51,8 @@ model Board {
   generations Generation[]
 
   @@map("boards")
+  // ⚡ Bolt: Index on foreign keys to prevent sequential scans when fetching user's boards
+  @@index([userId])
 }
 
 model Agent {
@@ -70,6 +72,9 @@ model Agent {
   generations  Generation[]
 
   @@map("agents")
+  // ⚡ Bolt: Indexes on foreign keys to optimize relational queries
+  @@index([userId])
+  @@index([boardId])
 }
 
 model Team {
@@ -88,6 +93,9 @@ model Team {
   board Board? @relation(fields: [boardId], references: [id], onDelete: SetNull)
 
   @@map("teams")
+  // ⚡ Bolt: Indexes on foreign keys to optimize relational queries
+  @@index([userId])
+  @@index([boardId])
 }
 
 enum GenerationStatus {
@@ -133,6 +141,10 @@ model Generation {
   variants      GenerationVariant[]
 
   @@map("generations")
+  // ⚡ Bolt: Indexes on foreign keys to optimize relational queries
+  @@index([userId])
+  @@index([boardId])
+  @@index([agentId])
 }
 
 model GenerationVariant {
@@ -147,6 +159,8 @@ model GenerationVariant {
   generation    Generation @relation(fields: [generationId], references: [id], onDelete: Cascade)
 
   @@map("generation_variants")
+  // ⚡ Bolt: Indexes on foreign keys to optimize relational queries
+  @@index([generationId])
 }
 
 model ApiKey {
@@ -163,4 +177,6 @@ model ApiKey {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("api_keys")
+  // ⚡ Bolt: Indexes on foreign keys to optimize relational queries
+  @@index([userId])
 }
