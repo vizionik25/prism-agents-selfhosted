@@ -116,10 +116,18 @@ export function HistoryPanel({ boardId }: HistoryPanelProps) {
             {generations.map((gen) => (
               <Card
                 key={gen.id}
-                className={`cursor-pointer transition-colors ${
+                role="button"
+                tabIndex={0}
+                className={`cursor-pointer transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                   selectedGeneration?.id === gen.id ? "ring-2 ring-primary" : ""
                 }`}
                 onClick={() => setSelectedGeneration(gen)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedGeneration(gen);
+                  }
+                }}
               >
                 <CardHeader className="p-3">
                   <div className="flex items-center gap-2">
