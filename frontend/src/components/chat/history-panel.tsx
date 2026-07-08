@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { ExternalLink, Copy, Trash2, Image, Film, FileText, Loader2 } from "lucide-react"
+import { ExternalLink, Copy, Trash2, Image, Film, FileText, Loader2, Check } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -19,6 +19,7 @@ export function HistoryPanel({ boardId }: HistoryPanelProps) {
   const { generations, setGenerations, selectedGeneration, setSelectedGeneration } = useHistoryStore()
   const [isLoading, setIsLoading] = useState(true)
   const [isDeleting, setIsDeleting] = useState(false)
+  const [hasCopied, setHasCopied] = useState(false)
 
   const loadGenerations = async () => {
     try {
@@ -165,10 +166,23 @@ export function HistoryPanel({ boardId }: HistoryPanelProps) {
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => navigator.clipboard.writeText(selectedGeneration.result_url!)}
+                    onClick={() => {
+                      navigator.clipboard.writeText(selectedGeneration.result_url!)
+                      setHasCopied(true)
+                      setTimeout(() => setHasCopied(false), 2000)
+                    }}
                       >
+                    {hasCopied ? (
+                      <>
+                        <Check className="w-4 h-4 mr-2 text-green-500" />
+                        Copied!
+                      </>
+                    ) : (
+                      <>
                         <Copy className="w-4 h-4 mr-2" />
                         Copy URL
+                      </>
+                    )}
                       </Button>
                     </>
                   )}

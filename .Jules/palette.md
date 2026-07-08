@@ -7,3 +7,7 @@
 ## 2024-06-21 - Agent Creator Page Form Labels
 **Learning:** React requires the use of `htmlFor` instead of `for` for linking `<label>` elements to input `id`s for accessibility, and Next.js projects strongly enforce this via linting. Custom `<Label>` components need to explicitly accept and pass down the `htmlFor` prop to ensure compatibility.
 **Action:** When creating or modifying forms or custom form label components, always ensure they accept `htmlFor` and that associated input components have matching `id` attributes.
+
+## 2024-07-08 - Copy Actions Visual Feedback
+**Learning:** Actions that copy data to the clipboard often lack immediate user feedback, leaving users unsure if the action succeeded.
+**Action:** When implementing a copy action, provide immediate visual confirmation (e.g., changing the text to "Copied!" and displaying a checkmark icon) that resets after a short delay (e.g., 2000ms). Remember to clean up timeouts if the component unmounts.
