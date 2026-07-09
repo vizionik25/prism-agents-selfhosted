@@ -1,0 +1,3 @@
+## 2024-11-20 - [Missing Foreign Key Indexes in Prisma PostgreSQL]
+**Learning:** In Prisma with PostgreSQL, foreign keys do NOT automatically get indexes created for them. This means that operations relying on these relations, such as cascading deletes or queries filtering by foreign keys (e.g. `userId`), result in expensive full table sequential scans. This is a common performance pitfall when using Prisma with Postgres.
+**Action:** Always explicitly add `@@index([foreignKeyId])` on the model when it is the foreign key side of a 1-to-many or many-to-many relationship, particularly when queries frequently filter by those foreign keys.
