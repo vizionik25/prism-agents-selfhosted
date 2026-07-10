@@ -9,14 +9,14 @@ generator client {
 }
 
 model User {
-  id          String    @id @default(uuid())
-  githubId    String?   @unique @map("github_id")
-  username    String    @unique
-  email       String    @unique
-  passwordHash String?   @map("password_hash")
-  avatarUrl   String?   @map("avatar_url")
-  accessToken String?   @map("access_token")
-  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  id                   String           @id @default(uuid())
+  githubId             String?          @unique @map("github_id")
+  username             String           @unique
+  email                String           @unique
+  passwordHash         String?          @map("password_hash")
+  avatarUrl            String?          @map("avatar_url")
+  accessToken          String?          @map("access_token")
+  createdAt            DateTime         @default(now()) @map("created_at") @db.Timestamptz
   updatedAt            DateTime         @updatedAt @map("updated_at") @db.Timestamptz
   subscriptionTier     SubscriptionTier @default(FREE_TRIAL) @map("subscription_tier")
   subscriptionCredits  Int              @default(0) @map("subscription_credits")
@@ -26,7 +26,7 @@ model User {
   stripeSubscriptionId String?          @unique @map("stripe_subscription_id")
   role                 UserRole         @default(USER) @map("role")
 
-  apiKeys              ApiKey[]
+  apiKeys               ApiKey[]
   apiDisclaimerAgreedAt DateTime? @map("api_disclaimer_agreed_at") @db.Timestamptz
 
   boards      Board[]
@@ -50,6 +50,7 @@ model Board {
   teams       Team[]
   generations Generation[]
 
+  @@index([userId])
   @@map("boards")
 }
 
@@ -61,14 +62,16 @@ model Agent {
   description  String?
   systemPrompt String   @map("system_prompt")
   config       Json     @default("{}")
-  isActive    Boolean  @default(true) @map("is_active")
+  isActive     Boolean  @default(true) @map("is_active")
   createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz
 
-  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  board        Board?       @relation(fields: [boardId], references: [id], onDelete: SetNull)
-  generations  Generation[]
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  board       Board?       @relation(fields: [boardId], references: [id], onDelete: SetNull)
+  generations Generation[]
 
+  @@index([userId])
+  @@index([boardId])
   @@map("agents")
 }
 
@@ -87,6 +90,8 @@ model Team {
   user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   board Board? @relation(fields: [boardId], references: [id], onDelete: SetNull)
 
+  @@index([userId])
+  @@index([boardId])
   @@map("teams")
 }
 
@@ -116,36 +121,40 @@ enum UserRole {
 }
 
 model Generation {
-  id            String           @id @default(uuid())
-  userId        String           @map("user_id")
-  boardId       String           @map("board_id")
-  agentId       String?          @map("agent_id")
-  prompt        String
-  status        GenerationStatus @default(PENDING)
-  resultUrl     String?          @map("result_url")
-  resultType    String?          @map("result_type")
-  metadata      Json             @default("{}")
-  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz
+  id         String           @id @default(uuid())
+  userId     String           @map("user_id")
+  boardId    String           @map("board_id")
+  agentId    String?          @map("agent_id")
+  prompt     String
+  status     GenerationStatus @default(PENDING)
+  resultUrl  String?          @map("result_url")
+  resultType String?          @map("result_type")
+  metadata   Json             @default("{}")
+  createdAt  DateTime         @default(now()) @map("created_at") @db.Timestamptz
 
-  user          User               @relation(fields: [userId], references: [id], onDelete: Cascade)
-  board         Board             @relation(fields: [boardId], references: [id], onDelete: Cascade)
-  agent         Agent?            @relation(fields: [agentId], references: [id], onDelete: SetNull)
-  variants      GenerationVariant[]
+  user     User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  board    Board               @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  agent    Agent?              @relation(fields: [agentId], references: [id], onDelete: SetNull)
+  variants GenerationVariant[]
 
+  @@index([userId])
+  @@index([boardId])
+  @@index([agentId])
   @@map("generations")
 }
 
 model GenerationVariant {
-  id            String   @id @default(uuid())
-  generationId  String   @map("generation_id")
-  variantIndex  Int      @default(0) @map("variant_index")
-  resultUrl     String?  @map("result_url")
-  resultType    String?  @map("result_type")
-  metadata      Json     @default("{}")
-  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz
+  id           String   @id @default(uuid())
+  generationId String   @map("generation_id")
+  variantIndex Int      @default(0) @map("variant_index")
+  resultUrl    String?  @map("result_url")
+  resultType   String?  @map("result_type")
+  metadata     Json     @default("{}")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
 
-  generation    Generation @relation(fields: [generationId], references: [id], onDelete: Cascade)
+  generation Generation @relation(fields: [generationId], references: [id], onDelete: Cascade)
 
+  @@index([generationId])
   @@map("generation_variants")
 }
 
@@ -162,5 +171,6 @@ model ApiKey {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@index([userId])
   @@map("api_keys")
 }
