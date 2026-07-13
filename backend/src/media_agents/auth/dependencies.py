@@ -89,6 +89,18 @@ async def get_current_user(
     return user
 
 
+async def require_jwt(
+    current_user: dict = Depends(get_current_user),
+) -> dict:
+    """Require JWT auth. Rejects API key auth."""
+    if current_user.get("is_api_key"):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="API key auth not allowed for this endpoint",
+        )
+    return current_user
+
+
 async def get_optional_user(
     credentials: Optional[HTTPAuthorizationCredentials] = Depends(
         HTTPBearer(auto_error=False)
