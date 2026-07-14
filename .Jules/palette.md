@@ -7,3 +7,7 @@
 ## 2024-06-21 - Agent Creator Page Form Labels
 **Learning:** React requires the use of `htmlFor` instead of `for` for linking `<label>` elements to input `id`s for accessibility, and Next.js projects strongly enforce this via linting. Custom `<Label>` components need to explicitly accept and pass down the `htmlFor` prop to ensure compatibility.
 **Action:** When creating or modifying forms or custom form label components, always ensure they accept `htmlFor` and that associated input components have matching `id` attributes.
+
+## 2026-07-14 - Visually Hidden Labels for Chat Inputs
+**Learning:** Relying solely on placeholder text for primary inputs like chat bars creates an accessibility barrier for screen reader users, as placeholders are not reliable replacements for semantic labels.
+**Action:** Always pair form inputs with an explicit `<label>` linked via `htmlFor`. For clean interfaces that don't support visible labels, hide the label using Tailwind's `sr-only` utility class to maintain both aesthetics and accessibility.
