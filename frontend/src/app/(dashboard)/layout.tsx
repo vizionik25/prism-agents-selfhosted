@@ -98,7 +98,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 <>
                   <Link
                     href="/settings/billing"
-                    className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                       pathname === "/settings/billing"
                         ? "bg-primary text-primary-foreground"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -109,7 +109,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                   </Link>
                   <button
                     onClick={() => setUpgradeOpen(true)}
-                    className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm w-full text-left text-muted-foreground"
+                    className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm w-full text-left text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    aria-label="Manage credits and billing"
                   >
                     <span className="text-xs">Credits:</span>
                     <span className="text-xs font-bold" style={{ color: "#00f5ff" }}>
