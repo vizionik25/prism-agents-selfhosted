@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { Plus, MoreHorizontal, Trash2, Clock } from "lucide-react"
+import { Plus, MoreHorizontal, Trash2, Clock, Loader2 } from "lucide-react"
 import {
   Card,
   CardContent,
@@ -38,6 +38,7 @@ export default function DashboardPage() {
   const [isCreateOpen, setIsCreateOpen] = useState(false)
   const [newBoardName, setNewBoardName] = useState("")
   const [newBoardDescription, setNewBoardDescription] = useState("")
+  const [deletingId, setDeletingId] = useState<string | null>(null)
 
   useEffect(() => {
     loadBoards()
@@ -72,11 +73,16 @@ export default function DashboardPage() {
   }
 
   const handleDeleteBoard = async (id: string) => {
+    if (!window.confirm("Are you sure you want to delete this board?")) return
+
+    setDeletingId(id)
     try {
       await api.boards.delete(id)
       removeBoard(id)
     } catch (error) {
       console.error("Failed to delete board:", error)
+    } finally {
+      setDeletingId(null)
     }
   }
 
@@ -174,7 +180,17 @@ export default function DashboardPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {boards.map((board) => (
-            <Card key={board.id} className="group">
+            <Card
+              key={board.id}
+              className={`group relative ${
+                deletingId === board.id ? "opacity-50 pointer-events-none" : ""
+              }`}
+            >
+              {deletingId === board.id && (
+                <div className="absolute inset-0 flex items-center justify-center bg-background/50 z-10 rounded-xl">
+                  <Loader2 className="w-8 h-8 animate-spin text-primary" />
+                </div>
+              )}
               <CardHeader>
                 <div className="flex items-start justify-between">
                   <Link href={`/boards/${board.id}`} className="flex-1">
