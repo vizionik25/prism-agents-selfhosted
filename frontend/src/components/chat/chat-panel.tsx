@@ -821,10 +821,14 @@ export function ChatPanel({
               aria-expanded={attachPopupOpen}
               aria-haspopup="dialog"
             >
-              <Plus className={`w-5 h-5 transition-transform duration-200 ${attachPopupOpen ? 'rotate-45' : ''}`} />
+              <Plus aria-hidden="true" className={`w-5 h-5 transition-transform duration-200 ${attachPopupOpen ? 'rotate-45' : ''}`} />
             </Button>
 
+            <label htmlFor="chat-input" className="sr-only">
+              Chat input
+            </label>
             <Input
+              id="chat-input"
               ref={inputRef}
               placeholder="Describe what you want to create..."
               value={input}
