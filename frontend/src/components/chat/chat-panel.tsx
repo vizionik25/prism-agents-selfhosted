@@ -824,7 +824,9 @@ export function ChatPanel({
               <Plus className={`w-5 h-5 transition-transform duration-200 ${attachPopupOpen ? 'rotate-45' : ''}`} />
             </Button>
 
+            <label htmlFor="chat-message-input" className="sr-only">Type a message</label>
             <Input
+              id="chat-message-input"
               ref={inputRef}
               placeholder="Describe what you want to create..."
               value={input}
