@@ -3,6 +3,8 @@ from collections import defaultdict
 from fastapi import Request, HTTPException, status
 import asyncio
 
+from media_agents import env
+
 # In-memory store for rate limiting: {ip_address: [timestamp1, timestamp2, ...]}
 _rate_limit_store = defaultdict(list)
 
@@ -10,16 +12,11 @@ _rate_limit_store = defaultdict(list)
 RATE_LIMIT_MAX_REQUESTS = 5
 RATE_LIMIT_WINDOW_SECONDS = 60
 
-# Determine if we should trust forwarded headers
-# In production, this should ideally be configured via an environment variable
-# to ensure it's only active when behind a trusted proxy.
-TRUST_FORWARDED_HEADERS = True
-
 
 def _get_client_ip(request: Request) -> str:
     # If the app is directly exposed, we should NOT trust these headers.
     # We will only use them if explicitly trusted, to prevent spoofing bypasses.
-    if TRUST_FORWARDED_HEADERS:
+    if env.TRUST_FORWARDED_HEADERS:
         forwarded_for = request.headers.get("X-Forwarded-For")
         if forwarded_for:
             # The right-most IP is typically the most trustworthy if we trust the proxy chain,
@@ -80,8 +77,8 @@ async def _cleanup_rate_limits():
         _rate_limit_store.update(new_store)
 
 
-
 _cleanup_task = None
+
 
 def start_cleanup_task():
     global _cleanup_task
