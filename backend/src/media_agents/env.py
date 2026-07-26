@@ -26,6 +26,9 @@ ENABLE_GITHUB_AUTH: bool = (
     ).lower()
     == "true"
 )
+TRUST_FORWARDED_HEADERS: bool = (
+    get_env("TRUST_FORWARDED_HEADERS", "false").lower() == "true"
+)
 
 
 def get_github_redirect_url() -> str:
