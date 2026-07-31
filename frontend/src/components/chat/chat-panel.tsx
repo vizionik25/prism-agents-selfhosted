@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react"
 import Link from "next/link"
-import { Send, Loader2, Zap, Sparkles, Download, ExternalLink, FileBox, Users, Radar, Cpu, X, Plus, Image, Video, FileText } from "lucide-react"
+import { Send, Loader2, Zap, Sparkles, Download, ExternalLink, FileBox, Users, Radar, Cpu, X, Plus, Image, Video, FileText, ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -165,7 +165,13 @@ function PlanCard({ plan }: { plan: TeamPlan }) {
         className="flex w-full items-center justify-between px-3 py-2 font-mono uppercase tracking-wider text-muted-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span>Plan — {plan.summary}</span>
-        <span>{plan.estimated_credits} cr · {plan.nodes.length} steps</span>
+        <div className="flex items-center gap-2">
+          <span>{plan.estimated_credits} cr · {plan.nodes.length} steps</span>
+          <ChevronDown
+            className={`w-4 h-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+            aria-hidden="true"
+          />
+        </div>
       </button>
       {open && (
         <ul id="plan-details" className="space-y-1 border-t px-3 py-2">
