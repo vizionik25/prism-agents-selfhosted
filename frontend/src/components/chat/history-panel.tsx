@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { ExternalLink, Copy, Trash2, Image, Film, FileText, Loader2 } from "lucide-react"
+import { ExternalLink, Copy, Trash2, Image, Film, FileText, Loader2, Check } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -19,6 +19,21 @@ export function HistoryPanel({ boardId }: HistoryPanelProps) {
   const { generations, setGenerations, selectedGeneration, setSelectedGeneration } = useHistoryStore()
   const [isLoading, setIsLoading] = useState(true)
   const [isDeleting, setIsDeleting] = useState(false)
+  const [isCopied, setIsCopied] = useState(false)
+
+  useEffect(() => {
+    if (isCopied) {
+      const timeout = setTimeout(() => setIsCopied(false), 2000)
+      return () => clearTimeout(timeout)
+    }
+  }, [isCopied])
+
+  const handleCopy = async () => {
+    if (selectedGeneration?.result_url) {
+      await navigator.clipboard.writeText(selectedGeneration.result_url)
+      setIsCopied(true)
+    }
+  }
 
   const loadGenerations = async () => {
     try {
@@ -165,10 +180,15 @@ export function HistoryPanel({ boardId }: HistoryPanelProps) {
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => navigator.clipboard.writeText(selectedGeneration.result_url!)}
+                        onClick={handleCopy}
+                        aria-label={isCopied ? "Copied URL" : "Copy URL"}
                       >
-                        <Copy className="w-4 h-4 mr-2" />
-                        Copy URL
+                        {isCopied ? (
+                          <Check className="w-4 h-4 mr-2 text-green-500" />
+                        ) : (
+                          <Copy className="w-4 h-4 mr-2" />
+                        )}
+                        {isCopied ? "Copied!" : "Copy URL"}
                       </Button>
                     </>
                   )}
