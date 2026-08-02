@@ -13,7 +13,9 @@ RATE_LIMIT_WINDOW_SECONDS = 60
 # Determine if we should trust forwarded headers
 # In production, this should ideally be configured via an environment variable
 # to ensure it's only active when behind a trusted proxy.
-TRUST_FORWARDED_HEADERS = True
+from media_agents import env
+
+TRUST_FORWARDED_HEADERS = env.get_env("TRUST_FORWARDED_HEADERS", "false").lower() == "true"
 
 
 def _get_client_ip(request: Request) -> str:
