@@ -1,3 +1,4 @@
+import os
 import time
 from collections import defaultdict
 from fastapi import Request, HTTPException, status
@@ -13,7 +14,7 @@ RATE_LIMIT_WINDOW_SECONDS = 60
 # Determine if we should trust forwarded headers
 # In production, this should ideally be configured via an environment variable
 # to ensure it's only active when behind a trusted proxy.
-TRUST_FORWARDED_HEADERS = True
+TRUST_FORWARDED_HEADERS = os.environ.get("TRUST_FORWARDED_HEADERS", "false").lower() == "true"
 
 
 def _get_client_ip(request: Request) -> str:
