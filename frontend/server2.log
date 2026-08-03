@@ -1,0 +1,235 @@
+
+> frontend@0.1.0 dev /app/frontend
+> next dev
+
+⚠ Port 3000 is in use by an unknown process, using available port 3001 instead.
+▲ Next.js 16.2.9 (Turbopack)
+- Local:         http://localhost:3001
+- Network:       http://192.168.0.2:3001
+✓ Ready in 920ms
+- Experiments (use with caution):
+  · clientTraceMetadata
+
+○ Compiling / ...
+ GET / 200 in 10.8s (next.js: 9.5s, application-code: 1326ms)
+○ Compiling /boards/[id] ...
+ GET /boards/1 200 in 5.9s (next.js: 5.5s, application-code: 346ms)
+ GET /login 200 in 1569ms (next.js: 1500ms, application-code: 69ms)
+ GET / 200 in 94ms (next.js: 7ms, application-code: 87ms)
+ GET /boards 200 in 1534ms (next.js: 1434ms, application-code: 100ms)
+ GET /login 200 in 39ms (next.js: 6ms, application-code: 33ms)
+⨯ ./src/app/test-plan-card/page.tsx:2:1
+Export PlanCard doesn't exist in target module
+  [90m1 |[0m [32m"use client"[0m
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mPlanCard[0m } [36mfrom[0m [32m"@/components/chat/chat-panel"[0m
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m
+  [90m4 |[0m [36mexport[0m [36mdefault[0m [36mfunction[0m [33mTestPage[0m() {
+  [90m5 |[0m   [36mconst[0m plan = {
+
+The export PlanCard was not found in module [project]/src/components/chat/chat-panel.tsx [app-client] (ecmascript).
+Did you mean to import ChatPanel?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/test-plan-card/page.tsx [Client Component Browser]
+    ./src/app/test-plan-card/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/test-plan-card/page.tsx [Client Component SSR]
+    ./src/app/test-plan-card/page.tsx [Server Component]
+
+
+
+./src/app/test-plan-card/page.tsx:2:1
+Export PlanCard doesn't exist in target module
+  [90m1 |[0m [32m"use client"[0m
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { [33mPlanCard[0m } [36mfrom[0m [32m"@/components/chat/chat-panel"[0m
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m
+  [90m4 |[0m [36mexport[0m [36mdefault[0m [36mfunction[0m [33mTestPage[0m() {
+  [90m5 |[0m   [36mconst[0m plan = {
+
+The export PlanCard was not found in module [project]/src/components/chat/chat-panel.tsx [app-ssr] (ecmascript).
+Did you mean to import ChatPanel?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/test-plan-card/page.tsx [Client Component Browser]
+    ./src/app/test-plan-card/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/test-plan-card/page.tsx [Client Component SSR]
+    ./src/app/test-plan-card/page.tsx [Server Component]
+
+
+ GET /test-plan-card 500 in 4.1s (next.js: 3.9s, application-code: 198ms)
+[browser] Uncaught Error: ./src/app/test-plan-card/page.tsx:2:1
+Export PlanCard doesn't exist in target module
+  1 | "use client"
+> 2 | import { PlanCard } from "@/components/chat/chat-panel"
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export default function TestPage() {
+  5 |   const plan = {
+
+The export PlanCard was not found in module [project]/src/components/chat/chat-panel.tsx [app-client] (ecmascript).
+Did you mean to import ChatPanel?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/test-plan-card/page.tsx [Client Component Browser]
+    ./src/app/test-plan-card/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/test-plan-card/page.tsx [Client Component SSR]
+    ./src/app/test-plan-card/page.tsx [Server Component]
+
+
+    at <unknown> (Error: ./src/app/test-plan-card/page.tsx:2:1)
+    at <unknown> (Error: (./src/app/test-plan-card/page.tsx:2:1)
+[browser] ./src/app/test-plan-card/page.tsx:2:1
+Export PlanCard doesn't exist in target module
+  1 | "use client"
+> 2 | import { PlanCard } from "@/components/chat/chat-panel"
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export default function TestPage() {
+  5 |   const plan = {
+
+The export PlanCard was not found in module [project]/src/components/chat/chat-panel.tsx [app-client] (ecmascript).
+Did you mean to import ChatPanel?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/test-plan-card/page.tsx [Client Component Browser]
+    ./src/app/test-plan-card/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/test-plan-card/page.tsx [Client Component SSR]
+    ./src/app/test-plan-card/page.tsx [Server Component]
+[browser] ./src/app/test-plan-card/page.tsx:2:1
+Export PlanCard doesn't exist in target module
+  1 | "use client"
+> 2 | import { PlanCard } from "@/components/chat/chat-panel"
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export default function TestPage() {
+  5 |   const plan = {
+
+The export PlanCard was not found in module [project]/src/components/chat/chat-panel.tsx [app-ssr] (ecmascript).
+Did you mean to import ChatPanel?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/test-plan-card/page.tsx [Client Component Browser]
+    ./src/app/test-plan-card/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/test-plan-card/page.tsx [Client Component SSR]
+    ./src/app/test-plan-card/page.tsx [Server Component]
+[browser] ./src/app/test-plan-card/page.tsx:2:1
+Export PlanCard doesn't exist in target module
+  1 | "use client"
+> 2 | import { PlanCard } from "@/components/chat/chat-panel"
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export default function TestPage() {
+  5 |   const plan = {
+
+The export PlanCard was not found in module [project]/src/components/chat/chat-panel.tsx [app-client] (ecmascript).
+Did you mean to import ChatPanel?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/test-plan-card/page.tsx [Client Component Browser]
+    ./src/app/test-plan-card/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/test-plan-card/page.tsx [Client Component SSR]
+    ./src/app/test-plan-card/page.tsx [Server Component]
+[browser] ./src/app/test-plan-card/page.tsx:2:1
+Export PlanCard doesn't exist in target module
+  1 | "use client"
+> 2 | import { PlanCard } from "@/components/chat/chat-panel"
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export default function TestPage() {
+  5 |   const plan = {
+
+The export PlanCard was not found in module [project]/src/components/chat/chat-panel.tsx [app-ssr] (ecmascript).
+Did you mean to import ChatPanel?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/test-plan-card/page.tsx [Client Component Browser]
+    ./src/app/test-plan-card/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/test-plan-card/page.tsx [Client Component SSR]
+    ./src/app/test-plan-card/page.tsx [Server Component]
+[browser] ./src/app/test-plan-card/page.tsx:2:1
+Export PlanCard doesn't exist in target module
+  1 | "use client"
+> 2 | import { PlanCard } from "@/components/chat/chat-panel"
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export default function TestPage() {
+  5 |   const plan = {
+
+The export PlanCard was not found in module [project]/src/components/chat/chat-panel.tsx [app-client] (ecmascript).
+Did you mean to import ChatPanel?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/test-plan-card/page.tsx [Client Component Browser]
+    ./src/app/test-plan-card/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/test-plan-card/page.tsx [Client Component SSR]
+    ./src/app/test-plan-card/page.tsx [Server Component]
+[browser] ./src/app/test-plan-card/page.tsx:2:1
+Export PlanCard doesn't exist in target module
+  1 | "use client"
+> 2 | import { PlanCard } from "@/components/chat/chat-panel"
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export default function TestPage() {
+  5 |   const plan = {
+
+The export PlanCard was not found in module [project]/src/components/chat/chat-panel.tsx [app-ssr] (ecmascript).
+Did you mean to import ChatPanel?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/app/test-plan-card/page.tsx [Client Component Browser]
+    ./src/app/test-plan-card/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/test-plan-card/page.tsx [Client Component SSR]
+    ./src/app/test-plan-card/page.tsx [Server Component]
+✓ Compiled in 84ms
+ GET /test-plan-card 200 in 795ms (next.js: 160ms, application-code: 635ms)
+ GET /test-plan-card 200 in 94ms (next.js: 7ms, application-code: 87ms)
+[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'length')
+    at <unknown> (src/components/chat/chat-panel.tsx:179:29)
+    at Array.map (<anonymous>)
+    at PlanCard (src/components/chat/chat-panel.tsx:175:23)
+    at TestPage (src/app/test-plan-card/page.tsx:16:7)
+  177 |               <span className="text-muted-foreground">{n.id}</span>{" "}
+  178 |               <span className="text-foreground">{n.member}</span>
+> 179 |               {n.depends_on.length > 0 && (
+      |                             ^
+  180 |                 <span className="text-muted-foreground"> ← {n.depends_on.join(", ")}</span>
+  181 |               )}
+  182 |               <div className="pl-6 text-muted-foreground truncate">{n.request}</div>
+ GET /test-plan-card 200 in 74ms (next.js: 8ms, application-code: 66ms)
