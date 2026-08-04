@@ -147,6 +147,18 @@ async def require_admin(
     return current_user
 
 
+async def require_jwt_user(
+    current_user: dict = Depends(get_current_user),
+) -> dict:
+    """Require JWT authentication. Rejects API key auth."""
+    if current_user.get("is_api_key"):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="API key auth not allowed for this endpoint",
+        )
+    return current_user
+
+
 async def require_super_admin(
     current_user: dict = Depends(get_current_user),
 ) -> dict:

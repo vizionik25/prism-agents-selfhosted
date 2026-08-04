@@ -11,7 +11,7 @@ from typing import Optional, List
 from fastapi import APIRouter, Depends, status
 from pydantic import BaseModel, Field
 
-from media_agents.auth.dependencies import get_current_user
+from media_agents.auth.dependencies import require_jwt_user
 from media_agents.services import api_key as api_key_service
 
 router = APIRouter(prefix="/api-keys", tags=["api-keys"])
@@ -56,7 +56,7 @@ def _format_dt(dt) -> Optional[str]:
 )
 async def create_api_key(
     body: CreateApiKeyRequest,
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(require_jwt_user),
 ):
     record, raw_key = await api_key_service.create_api_key(
         user_id=uuid.UUID(current_user["id"]),
@@ -75,7 +75,7 @@ async def create_api_key(
 
 @router.get("", response_model=ApiKeyListResponse)
 async def list_api_keys(
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(require_jwt_user),
 ):
     keys = await api_key_service.list_api_keys(uuid.UUID(current_user["id"]))
     return ApiKeyListResponse(
@@ -96,6 +96,6 @@ async def list_api_keys(
 @router.delete("/{key_id}", status_code=status.HTTP_204_NO_CONTENT)
 async def revoke_api_key(
     key_id: uuid.UUID,
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(require_jwt_user),
 ):
     await api_key_service.revoke_api_key(key_id, uuid.UUID(current_user["id"]))
