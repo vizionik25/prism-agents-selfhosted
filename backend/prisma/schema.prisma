@@ -50,6 +50,8 @@ model Board {
   teams       Team[]
   generations Generation[]
 
+  // Added index to improve performance on relational queries filtering by user
+  @@index([userId])
   @@map("boards")
 }
 
@@ -69,6 +71,9 @@ model Agent {
   board        Board?       @relation(fields: [boardId], references: [id], onDelete: SetNull)
   generations  Generation[]
 
+  // Added index to improve performance on relational queries filtering by user or board
+  @@index([userId])
+  @@index([boardId])
   @@map("agents")
 }
 
@@ -87,6 +92,9 @@ model Team {
   user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   board Board? @relation(fields: [boardId], references: [id], onDelete: SetNull)
 
+  // Added index to improve performance on relational queries filtering by user or board
+  @@index([userId])
+  @@index([boardId])
   @@map("teams")
 }
 
@@ -132,6 +140,10 @@ model Generation {
   agent         Agent?            @relation(fields: [agentId], references: [id], onDelete: SetNull)
   variants      GenerationVariant[]
 
+  // Added index to improve performance on relational queries filtering by user, board, or agent
+  @@index([userId])
+  @@index([boardId])
+  @@index([agentId])
   @@map("generations")
 }
 
@@ -146,6 +158,8 @@ model GenerationVariant {
 
   generation    Generation @relation(fields: [generationId], references: [id], onDelete: Cascade)
 
+  // Added index to improve performance on relational queries filtering by generation
+  @@index([generationId])
   @@map("generation_variants")
 }
 
@@ -162,5 +176,7 @@ model ApiKey {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  // Added index to improve performance on relational queries filtering by user
+  @@index([userId])
   @@map("api_keys")
 }
