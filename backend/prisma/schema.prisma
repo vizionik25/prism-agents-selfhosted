@@ -51,6 +51,7 @@ model Board {
   generations Generation[]
 
   @@map("boards")
+  @@index([userId])
 }
 
 model Agent {
@@ -70,6 +71,8 @@ model Agent {
   generations  Generation[]
 
   @@map("agents")
+  @@index([userId])
+  @@index([boardId])
 }
 
 model Team {
@@ -88,6 +91,8 @@ model Team {
   board Board? @relation(fields: [boardId], references: [id], onDelete: SetNull)
 
   @@map("teams")
+  @@index([userId])
+  @@index([boardId])
 }
 
 enum GenerationStatus {
@@ -133,6 +138,9 @@ model Generation {
   variants      GenerationVariant[]
 
   @@map("generations")
+  @@index([userId])
+  @@index([boardId])
+  @@index([agentId])
 }
 
 model GenerationVariant {
@@ -147,6 +155,7 @@ model GenerationVariant {
   generation    Generation @relation(fields: [generationId], references: [id], onDelete: Cascade)
 
   @@map("generation_variants")
+  @@index([generationId])
 }
 
 model ApiKey {
@@ -163,4 +172,5 @@ model ApiKey {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("api_keys")
+  @@index([userId])
 }
